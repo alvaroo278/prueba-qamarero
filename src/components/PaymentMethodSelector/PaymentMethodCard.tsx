@@ -1,6 +1,5 @@
-import { ReactNode } from 'react';
-import { Card } from '@/components/ui/card';
-import { LucideIcon } from 'lucide-react';
+import { Card } from "@/components/ui/card";
+import { LucideIcon } from "lucide-react";
 
 interface PaymentMethodCardProps {
   icon: LucideIcon;
@@ -36,4 +35,3 @@ export function PaymentMethodCard({
     </Card>
   );
 }
-

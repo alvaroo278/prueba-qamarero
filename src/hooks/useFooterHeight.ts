@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef, RefObject } from 'react';
+import { useState, useEffect, useRef, RefObject } from "react";
 
-export function useFooterHeight(): [RefObject<HTMLDivElement>, number] {
+export function useFooterHeight(): [RefObject<HTMLDivElement | null>, number] {
   const footerRef = useRef<HTMLDivElement>(null);
   const [footerHeight, setFooterHeight] = useState(0);
 
@@ -12,7 +12,7 @@ export function useFooterHeight(): [RefObject<HTMLDivElement>, number] {
     };
 
     updateFooterHeight();
-    window.addEventListener('resize', updateFooterHeight);
+    window.addEventListener("resize", updateFooterHeight);
 
     const observer = new MutationObserver(updateFooterHeight);
     if (footerRef.current) {
@@ -25,11 +25,10 @@ export function useFooterHeight(): [RefObject<HTMLDivElement>, number] {
     }
 
     return () => {
-      window.removeEventListener('resize', updateFooterHeight);
+      window.removeEventListener("resize", updateFooterHeight);
       observer.disconnect();
     };
   }, []);
 
   return [footerRef, footerHeight];
 }
-
