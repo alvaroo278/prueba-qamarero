@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { OrderItem, Person } from '@/types/order';
+import { OrderItem, Comensal } from '@/types/order';
 import {
   Dialog,
   DialogContent,
@@ -17,7 +17,7 @@ interface ShareItemDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   item: OrderItem;
-  people: Person[];
+  people: Comensal[];
   availableQty: number;
   onShare: (personIds: string[], quantityPerPerson: number) => void;
 }
@@ -36,7 +36,7 @@ export function ShareItemDialog({
   // Resetear selección cuando se abre el diálogo
   useEffect(() => {
     if (open) {
-      // Seleccionar todas las personas por defecto
+      // Seleccionar todos los comensales por defecto
       setSelectedPeople(new Set(people.map(p => p.id)));
       // Usar la cantidad disponible, o el total del item si todo está disponible
       const initialQty = availableQty > 0 ? availableQty : item.qty;
@@ -79,7 +79,7 @@ export function ShareItemDialog({
             Compartir item
           </DialogTitle>
           <DialogDescription>
-            Selecciona las personas que compartirán <strong>{item.name}</strong>
+            Selecciona los comensales que compartirán <strong>{item.name}</strong>
           </DialogDescription>
         </DialogHeader>
 
@@ -117,10 +117,10 @@ export function ShareItemDialog({
             </div>
           </div>
 
-          {/* Selección de personas */}
+          {/* Selección de comensales */}
           <div>
             <label className="text-sm font-medium text-foreground mb-2 block">
-              Personas ({selectedPeople.size} seleccionadas)
+              Comensales ({selectedPeople.size} seleccionados)
             </label>
             <div className="flex flex-wrap gap-2">
               {people.map((person) => (
@@ -147,7 +147,7 @@ export function ShareItemDialog({
                 Resumen de división:
               </div>
               <div className="text-sm text-foreground">
-                • Cada persona recibirá: <strong>
+                • Cada comensal recibirá: <strong>
                   {isExactDivision 
                     ? `${quantityPerPerson} unidad(es)`
                     : `${quantityPerPerson.toFixed(2)} unidades (${(quantityPerPerson * 100 / quantityToShare).toFixed(0)}% del total)`
@@ -155,7 +155,7 @@ export function ShareItemDialog({
                 </strong>
               </div>
               <div className="text-sm text-foreground">
-                • Costo por persona: <strong>{formatCurrency(item.unitPrice * quantityPerPerson, 'EUR')}</strong>
+                • Costo por comensal: <strong>{formatCurrency(item.unitPrice * quantityPerPerson, 'EUR')}</strong>
               </div>
               {!isExactDivision && (
                 <div className="flex items-start gap-2 text-sm text-white bg-orange-500 p-2 rounded mt-2">
@@ -170,7 +170,7 @@ export function ShareItemDialog({
 
           {selectedPeople.size === 0 && (
             <div className="text-sm text-muted-foreground text-center py-2">
-              Selecciona al menos una persona
+              Selecciona al menos un comensal
             </div>
           )}
         </div>
@@ -188,7 +188,7 @@ export function ShareItemDialog({
             disabled={!canShare || quantityPerPerson <= 0 || totalAssigned > availableQty}
             className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90"
           >
-            Compartir entre {selectedPeople.size} persona(s)
+            Compartir entre {selectedPeople.size} comensal(es)
           </Button>
         </DialogFooter>
       </DialogContent>

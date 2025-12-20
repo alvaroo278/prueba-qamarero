@@ -63,7 +63,7 @@ export function SplitEqually({
           Dividir por igual
         </h1>
         <p className="mb-6 text-sm text-muted-foreground sm:mb-8 sm:text-base">
-          Indica el número de personas y divide el total equitativamente
+          Indica el número de comensales y divide el total equitativamente
         </p>
 
         <Card className="mb-6 p-4 sm:p-6">
@@ -91,7 +91,7 @@ export function SplitEqually({
                 <span className="text-4xl font-bold text-foreground sm:text-5xl">{numberOfPeople}</span>
               </div>
               <div className="mt-1.5 text-xs text-muted-foreground sm:mt-2 sm:text-sm">
-                {numberOfPeople === 1 ? 'persona' : 'personas'}
+                {numberOfPeople === 1 ? 'comensal' : 'comensales'}
               </div>
             </div>
 
@@ -107,7 +107,7 @@ export function SplitEqually({
           </div>
 
           <div className="rounded-lg bg-secondary p-4 text-center sm:p-6">
-            <div className="mb-2 text-xs text-muted-foreground sm:text-sm">Paga cada persona</div>
+            <div className="mb-2 text-xs text-muted-foreground sm:text-sm">Paga cada comensal</div>
             <div className="text-2xl font-bold text-primary sm:text-3xl">
               {formatCurrency(perPerson, order.currency)}
             </div>

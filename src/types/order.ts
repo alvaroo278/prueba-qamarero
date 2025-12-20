@@ -18,7 +18,7 @@ export interface Order {
   items: OrderItem[];
 }
 
-export interface Person {
+export interface Comensal {
   id: string;
   name: string;
 }
@@ -31,9 +31,9 @@ export interface ItemAssignment {
 
 export type PaymentMethod = 'equal' | 'individual' | 'single';
 
-export interface PersonTotal {
-  personId: string;
-  personName: string;
+export interface ComensalTotal {
+  comensalId: string;
+  comensalName: string;
   items: Array<{
     itemId: string;
     itemName: string;

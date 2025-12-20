@@ -7,7 +7,7 @@ import {
   canCloseTable,
   formatCurrency,
 } from "../calculations";
-import { Order, Person, ItemAssignment } from "@/types/order";
+import { Order, Comensal, ItemAssignment } from "@/types/order";
 
 describe("calculateOrderTotal", () => {
   it("should calculate total for a simple order", () => {
@@ -134,7 +134,7 @@ describe("calculatePersonTotals", () => {
     ],
   };
 
-  const people: Person[] = [
+  const people: Comensal[] = [
     { id: "p1", name: "Ana" },
     { id: "p2", name: "Bob" },
     { id: "p3", name: "Carlos" },
@@ -153,15 +153,15 @@ describe("calculatePersonTotals", () => {
 
     expect(totals).toHaveLength(3);
 
-    const ana = totals.find((p) => p.personId === "p1");
+    const ana = totals.find((p) => p.comensalId === "p1");
     expect(ana?.total).toBe(16); // 1 pizza (10) + 2 cervezas (6)
     expect(ana?.items).toHaveLength(2);
 
-    const bob = totals.find((p) => p.personId === "p2");
+    const bob = totals.find((p) => p.comensalId === "p2");
     expect(bob?.total).toBe(15); // 1 pizza (10) + 1 ensalada (5)
     expect(bob?.items).toHaveLength(2);
 
-    const carlos = totals.find((p) => p.personId === "p3");
+    const carlos = totals.find((p) => p.comensalId === "p3");
     expect(carlos?.total).toBe(6); // 2 cervezas (6)
     expect(carlos?.items).toHaveLength(1);
   });
@@ -173,7 +173,7 @@ describe("calculatePersonTotals", () => {
 
     const totals = calculatePersonTotals(order, people, assignments);
 
-    const bob = totals.find((p) => p.personId === "p2");
+    const bob = totals.find((p) => p.comensalId === "p2");
     expect(bob?.total).toBe(0);
     expect(bob?.items).toHaveLength(0);
   });
@@ -192,7 +192,7 @@ describe("calculatePersonTotals", () => {
     ];
 
     const totals = calculatePersonTotals(order, people, assignments);
-    const ana = totals.find((p) => p.personId === "p1");
+    const ana = totals.find((p) => p.comensalId === "p1");
 
     expect(ana?.total).toBe(6); // Only 2 cervezas
     expect(
@@ -208,10 +208,10 @@ describe("calculatePersonTotals", () => {
 
     const totals = calculatePersonTotals(order, people, assignments);
 
-    const ana = totals.find((p) => p.personId === "p1");
+    const ana = totals.find((p) => p.comensalId === "p1");
     expect(ana?.total).toBe(5); // 0.5 * 10
 
-    const bob = totals.find((p) => p.personId === "p2");
+    const bob = totals.find((p) => p.comensalId === "p2");
     expect(bob?.total).toBe(15); // 1.5 * 10
   });
 
@@ -222,7 +222,7 @@ describe("calculatePersonTotals", () => {
     ];
 
     const totals = calculatePersonTotals(order, people, assignments);
-    const ana = totals.find((p) => p.personId === "p1");
+    const ana = totals.find((p) => p.comensalId === "p1");
 
     expect(ana?.total).toBe(10); // Only the valid item
     expect(ana?.items).toHaveLength(1);
@@ -244,7 +244,7 @@ describe("calculatePersonTotals", () => {
     ];
 
     const totals = calculatePersonTotals(orderWithFree, people, assignments);
-    const ana = totals.find((p) => p.personId === "p1");
+    const ana = totals.find((p) => p.comensalId === "p1");
 
     expect(ana?.total).toBe(10); // 3*0 + 1*10
   });
@@ -356,7 +356,7 @@ describe("canCloseTable", () => {
     ],
   };
 
-  const people: Person[] = [
+  const people: Comensal[] = [
     { id: "p1", name: "Ana" },
     { id: "p2", name: "Bob" },
   ];

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { OrderItem, ItemAssignment, Person } from "@/types/order";
+import { OrderItem, ItemAssignment, Comensal } from "@/types/order";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -15,7 +15,7 @@ interface ItemAssignmentCardProps {
   onAdd: () => void;
   onRemove: () => void;
   assignments: ItemAssignment[];
-  people: Person[];
+  people: Comensal[];
   onResetItem: () => void;
   onRemoveAssignment: (personId: string) => void;
   onShareItem: (itemId: string, personIds: string[], quantity: number) => void;

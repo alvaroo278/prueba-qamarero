@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Order, Person, ItemAssignment } from "@/types/order";
+import { Order, Comensal, ItemAssignment } from "@/types/order";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { getUnassignedItems } from "@/lib/calculations";
@@ -14,10 +14,10 @@ import { PersonTotalsSummary } from "./PersonTotalsSummary";
 interface SplitByPersonProps {
   order: Order;
   onBack: () => void;
-  onContinue: (people: Person[], assignments: ItemAssignment[]) => void;
-  initialPeople?: Person[];
+  onContinue: (people: Comensal[], assignments: ItemAssignment[]) => void;
+  initialPeople?: Comensal[];
   initialAssignments?: ItemAssignment[];
-  onStateChange?: (people: Person[], assignments: ItemAssignment[]) => void;
+  onStateChange?: (people: Comensal[], assignments: ItemAssignment[]) => void;
 }
 
 export function SplitByPerson({
@@ -28,12 +28,12 @@ export function SplitByPerson({
   initialAssignments,
   onStateChange,
 }: SplitByPersonProps) {
-  const defaultPeople: Person[] = [
-    { id: "1", name: "Persona 1" },
-    { id: "2", name: "Persona 2" },
+  const defaultPeople: Comensal[] = [
+    { id: "1", name: "Comensal 1" },
+    { id: "2", name: "Comensal 2" },
   ];
 
-  // Asegurar que siempre haya al menos 2 personas por defecto
+  // Asegurar que siempre haya al menos 2 comensales por defecto
   const initialPeople =
     propInitialPeople && propInitialPeople.length >= 2
       ? propInitialPeople
@@ -105,7 +105,7 @@ export function SplitByPerson({
           Asignar productos
         </h1>
         <p className="mb-4 text-sm text-muted-foreground sm:mb-6 sm:text-base">
-          Selecciona una persona y asigna los productos que ha consumido
+          Selecciona un comensal y asigna los productos que ha consumido
         </p>
 
         <PersonSelector

@@ -1,10 +1,10 @@
-import { Person } from '@/types/order';
+import { Comensal } from '@/types/order';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Plus, RotateCcw } from 'lucide-react';
 
 interface PersonSelectorProps {
-  people: Person[];
+  people: Comensal[];
   selectedPersonId: string;
   onPersonSelect: (personId: string) => void;
   onAddPerson: () => void;
@@ -56,7 +56,7 @@ export function PersonSelector({
         onClick={onAddPerson}
       >
         <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-        <span className="hidden sm:inline">Añadir persona</span>
+        <span className="hidden sm:inline">Añadir comensal</span>
         <span className="sm:hidden">Añadir</span>
       </Button>
       {hasAssignments && (

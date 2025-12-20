@@ -17,7 +17,7 @@ export function UnassignedItemsAlert({ count }: UnassignedItemsAlertProps) {
             Productos sin asignar
           </h3>
           <p className="text-xs text-muted-foreground sm:text-sm">
-            Hay {count} producto(s) que aún no han sido asignados a ninguna persona
+            Hay {count} producto(s) que aún no han sido asignados a ningún comensal
           </p>
         </div>
       </div>
