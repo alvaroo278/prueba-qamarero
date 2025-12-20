@@ -9,7 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { ArrowLeft, CheckCircle, AlertCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle, AlertCircle, Wallet } from "lucide-react";
 import {
   calculateOrderTotal,
   formatCurrency,
@@ -18,7 +18,8 @@ import {
 import { IndividualSummary } from "./IndividualSummary";
 import { EqualSummary } from "./EqualSummary";
 import { SingleSummary } from "./SingleSummary";
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useAppStore } from "@/store/appStore";
 
 interface SummaryViewProps {
   order: Order;
@@ -41,12 +42,52 @@ export function SummaryView({
 }: SummaryViewProps) {
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const orderTotal = calculateOrderTotal(order);
+  const { paidStatus, clearPaidStatus } = useAppStore();
 
-  // Validar si se puede cerrar la mesa (solo para método individual)
-  const validation =
-    method === "individual" && people && assignments
-      ? canCloseTable(order, assignments, people)
-      : { isValid: true };
+  // Calculate payment progress
+  const paymentProgress = useMemo(() => {
+    let total = 0;
+    let paid = 0;
+
+    if (method === "individual" && people) {
+      total = people.length;
+      paid = people.filter((p) => paidStatus[p.id]).length;
+    } else if (method === "equal" && numberOfPeople) {
+      total = numberOfPeople;
+      paid = Object.keys(paidStatus).filter(
+        (key) => key.startsWith("equal-person-") && paidStatus[key]
+      ).length;
+    } else if (method === "single") {
+      total = 1;
+      paid = paidStatus["single-payer"] ? 1 : 0;
+    }
+
+    return { total, paid };
+  }, [method, people, numberOfPeople, paidStatus]);
+
+  // Validar si se puede cerrar la mesa
+  const validation = useMemo(() => {
+    // Primero validar asignaciones (solo para método individual)
+    if (method === "individual" && people && assignments) {
+      const assignmentValidation = canCloseTable(order, assignments, people);
+      if (!assignmentValidation.isValid) {
+        return assignmentValidation;
+      }
+    }
+
+    // Validar que todos hayan pagado
+    if (paymentProgress.paid < paymentProgress.total) {
+      const remaining = paymentProgress.total - paymentProgress.paid;
+      return {
+        isValid: false,
+        errorMessage: `Falta marcar como pagado ${remaining} ${
+          remaining === 1 ? "persona" : "personas"
+        }. Marca todos los pagos antes de cerrar la mesa.`,
+      };
+    }
+
+    return { isValid: true };
+  }, [method, people, assignments, order, paymentProgress]);
 
   const handleCompleteClick = () => {
     if (validation.isValid) {
@@ -56,7 +97,13 @@ export function SummaryView({
 
   const handleConfirmClose = () => {
     setShowConfirmDialog(false);
+    clearPaidStatus();
     onComplete();
+  };
+
+  const handleBack = () => {
+    clearPaidStatus();
+    onBack();
   };
 
   const renderSummaryContent = () => {
@@ -84,7 +131,7 @@ export function SummaryView({
     <div className="min-h-screen bg-white">
       <div className="mx-auto max-w-2xl px-4 py-4 pb-24 sm:px-5 sm:py-5 sm:pb-28 md:px-6 md:py-8 md:pb-32">
         <button
-          onClick={onBack}
+          onClick={handleBack}
           className="mb-4 flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground sm:mb-6"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -101,12 +148,24 @@ export function SummaryView({
         </div>
 
         <Card className="mb-4 bg-secondary p-3 sm:mb-6 sm:p-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between mb-2">
             <span className="text-xs text-muted-foreground sm:text-sm">
               Total de la cuenta
             </span>
             <span className="text-base font-bold text-foreground sm:text-lg">
               {formatCurrency(orderTotal, order.currency)}
+            </span>
+          </div>
+          <div className="flex items-center gap-2 pt-2 border-t">
+            <Wallet className="h-4 w-4 text-muted-foreground" />
+            <span className="text-xs sm:text-sm text-muted-foreground">
+              Estado de pagos:
+            </span>
+            <span className="text-xs sm:text-sm font-semibold text-foreground">
+              {paymentProgress.paid} de {paymentProgress.total}{" "}
+              {paymentProgress.paid === paymentProgress.total && (
+                <span className="text-green-600">✓</span>
+              )}
             </span>
           </div>
         </Card>
