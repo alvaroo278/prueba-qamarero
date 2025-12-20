@@ -58,6 +58,7 @@ export function SplitByPerson({
     resetAllAssignments,
     removeSpecificAssignment,
     getPersonTotal,
+    shareItemAmongPeople,
   } = useItemAssignments(order, initialAssignments);
 
   const [footerRef, footerHeight] = useFooterHeight();
@@ -143,6 +144,7 @@ export function SplitByPerson({
                 onRemoveAssignment={(personId) =>
                   removeSpecificAssignment(item.id, personId)
                 }
+                onShareItem={shareItemAmongPeople}
               />
             );
           })}

@@ -30,7 +30,7 @@ export function usePeopleManagement(initialPeople: Person[] = []) {
         setSelectedPersonId(peopleToUse[0]?.id || "1");
       }
     }
-  }, [initialPeople, selectedPersonId]);
+  }, [initialPeople, selectedPersonId, defaultPeople]);
 
   const addPerson = () => {
     const newId = String(people.length + 1);

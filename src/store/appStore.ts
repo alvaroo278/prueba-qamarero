@@ -8,6 +8,7 @@ interface AppState {
   people: Person[];
   assignments: ItemAssignment[];
   numberOfPeople: number;
+  paidStatus: Record<string, boolean>; // Track payment status by person ID or index
 
   // Acciones
   setSelectedMethod: (method: PaymentMethod) => void;
@@ -18,6 +19,8 @@ interface AppState {
     assignments: ItemAssignment[]
   ) => void;
   setNumberOfPeople: (numberOfPeople: number) => void;
+  togglePaidStatus: (personId: string) => void;
+  clearPaidStatus: () => void;
 
   // Reset
   reset: () => void;
@@ -28,6 +31,7 @@ const initialState = {
   people: [],
   assignments: [],
   numberOfPeople: 0,
+  paidStatus: {},
 };
 
 export const useAppStore = create<AppState>()(
@@ -45,6 +49,16 @@ export const useAppStore = create<AppState>()(
         set({ people, assignments }),
 
       setNumberOfPeople: (numberOfPeople) => set({ numberOfPeople }),
+
+      togglePaidStatus: (personId) =>
+        set((state) => ({
+          paidStatus: {
+            ...state.paidStatus,
+            [personId]: !state.paidStatus[personId],
+          },
+        })),
+
+      clearPaidStatus: () => set({ paidStatus: {} }),
 
       reset: () => set(initialState),
     }),

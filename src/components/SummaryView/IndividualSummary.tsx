@@ -1,7 +1,15 @@
 import { Order, Person, ItemAssignment } from "@/types/order";
 import { Card } from "@/components/ui/card";
-import { Users } from "lucide-react";
+import { CheckCircle, Circle } from "lucide-react";
 import { calculatePersonTotals, formatCurrency } from "@/lib/calculations";
+import { useAppStore } from "@/store/appStore";
+import { cn } from "@/lib/utils";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 interface IndividualSummaryProps {
   order: Order;
@@ -15,40 +23,97 @@ export function IndividualSummary({
   assignments,
 }: IndividualSummaryProps) {
   const personTotals = calculatePersonTotals(order, people, assignments);
+  const { paidStatus, togglePaidStatus } = useAppStore();
 
   return (
-    <div className="space-y-3 sm:space-y-4">
-      {personTotals.map((personTotal) => (
-        <Card key={personTotal.personId} className="p-3 sm:p-4 md:p-6">
-          <div className="mb-3 flex items-center justify-between sm:mb-4">
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <Users className="h-4 w-4 text-muted-foreground sm:h-5 sm:w-5" />
-              <h3 className="text-sm font-semibold text-foreground sm:text-base">
-                {personTotal.personName}
-              </h3>
-            </div>
-            <span className="text-lg font-bold text-primary sm:text-xl">
-              {formatCurrency(personTotal.total, order.currency)}
-            </span>
-          </div>
+    <TooltipProvider>
+      <div className="space-y-3 sm:space-y-4">
+        {personTotals.map((personTotal) => {
+          const isPaid = paidStatus[personTotal.personId] || false;
 
-          <div className="space-y-1.5 sm:space-y-2">
-            {personTotal.items.map((item) => (
-              <div
-                key={`${personTotal.personId}-${item.itemId}`}
-                className="flex justify-between text-xs sm:text-sm"
-              >
-                <span className="text-muted-foreground">
-                  {item.itemName} x{item.quantity}
-                </span>
-                <span className="font-medium text-foreground">
-                  {formatCurrency(item.totalPrice, order.currency)}
+          return (
+            <Card
+              key={personTotal.personId}
+              className={cn(
+                "p-3 sm:p-4 md:p-6 transition-all cursor-pointer hover:shadow-md",
+                isPaid && "bg-green-50 border-green-300"
+              )}
+              onClick={() => togglePaidStatus(personTotal.personId)}
+            >
+              <div className="mb-3 flex items-center justify-between sm:mb-4">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div>
+                        {isPaid ? (
+                          <CheckCircle className="h-5 w-5 text-green-600 sm:h-6 sm:w-6" />
+                        ) : (
+                          <Circle className="h-5 w-5 text-muted-foreground sm:h-6 sm:w-6" />
+                        )}
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>
+                        {isPaid
+                          ? "Desmarcar como pagado"
+                          : "Marcar como pagado"}
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                  <div className="flex flex-col">
+                    <h3
+                      className={cn(
+                        "text-sm font-semibold sm:text-base",
+                        isPaid ? "text-green-700" : "text-foreground"
+                      )}
+                    >
+                      {personTotal.personName}
+                    </h3>
+                    {isPaid && (
+                      <span className="text-xs text-green-600 font-medium">
+                        Pagado ✓
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <span
+                  className={cn(
+                    "text-lg font-bold sm:text-xl",
+                    isPaid ? "text-green-700" : "text-primary"
+                  )}
+                >
+                  {formatCurrency(personTotal.total, order.currency)}
                 </span>
               </div>
-            ))}
-          </div>
-        </Card>
-      ))}
-    </div>
+
+              <div className="space-y-1.5 sm:space-y-2">
+                {personTotal.items.map((item) => (
+                  <div
+                    key={`${personTotal.personId}-${item.itemId}`}
+                    className="flex justify-between text-xs sm:text-sm"
+                  >
+                    <span
+                      className={
+                        isPaid ? "text-green-700" : "text-muted-foreground"
+                      }
+                    >
+                      {item.itemName} x{item.quantity}
+                    </span>
+                    <span
+                      className={cn(
+                        "font-medium",
+                        isPaid ? "text-green-700" : "text-foreground"
+                      )}
+                    >
+                      {formatCurrency(item.totalPrice, order.currency)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          );
+        })}
+      </div>
+    </TooltipProvider>
   );
 }
