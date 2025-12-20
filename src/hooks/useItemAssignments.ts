@@ -39,9 +39,11 @@ export function useItemAssignments(
 
       const assignedQty = assignments
         .filter((a) => a.itemId === itemId)
-        .reduce((sum, a) => sum + a.quantity, 0);
+        .reduce((sum, a) => {
+          return new Decimal(sum).plus(a.quantity).toNumber();
+        }, 0);
 
-      return item.qty - assignedQty;
+      return new Decimal(item.qty).minus(assignedQty).toNumber();
     },
     [assignments, order.items]
   );
@@ -133,6 +135,36 @@ export function useItemAssignments(
     [assignments, order.items]
   );
 
+  const shareItemAmongPeople = useCallback(
+    (itemId: string, personIds: string[], quantityPerPerson: number) => {
+      const available = getAvailableQuantity(itemId);
+      const totalNeeded = personIds.length * quantityPerPerson;
+
+      // Usar Decimal para comparación precisa con decimales
+      if (
+        new Decimal(totalNeeded).greaterThan(new Decimal(available).plus(0.001))
+      ) {
+        return;
+      }
+
+      setAssignments((prev) => {
+        // Crear nuevas asignaciones para las personas seleccionadas
+        const newAssignments = personIds.map((personId) => ({
+          itemId,
+          personId,
+          quantity: quantityPerPerson,
+        }));
+
+        // Filtrar asignaciones existentes del mismo item
+        const filtered = prev.filter((a) => a.itemId !== itemId);
+
+        // Combinar con las nuevas asignaciones
+        return [...filtered, ...newAssignments];
+      });
+    },
+    [getAvailableQuantity]
+  );
+
   return {
     assignments,
     getAssignedQuantity,
@@ -144,5 +176,6 @@ export function useItemAssignments(
     resetAllAssignments,
     removeSpecificAssignment,
     getPersonTotal,
+    shareItemAmongPeople,
   };
 }
