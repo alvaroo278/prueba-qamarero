@@ -1,6 +1,6 @@
 import { Order, Person, ItemAssignment } from "@/types/order";
 import { Card } from "@/components/ui/card";
-import { Users, CheckCircle, Circle } from "lucide-react";
+import { CheckCircle, Circle } from "lucide-react";
 import { calculatePersonTotals, formatCurrency } from "@/lib/calculations";
 import { useAppStore } from "@/store/appStore";
 import { cn } from "@/lib/utils";
@@ -53,7 +53,11 @@ export function IndividualSummary({
                       </div>
                     </TooltipTrigger>
                     <TooltipContent>
-                      <p>{isPaid ? "Desmarcar como pagado" : "Marcar como pagado"}</p>
+                      <p>
+                        {isPaid
+                          ? "Desmarcar como pagado"
+                          : "Marcar como pagado"}
+                      </p>
                     </TooltipContent>
                   </Tooltip>
                   <div className="flex flex-col">
@@ -88,7 +92,11 @@ export function IndividualSummary({
                     key={`${personTotal.personId}-${item.itemId}`}
                     className="flex justify-between text-xs sm:text-sm"
                   >
-                    <span className={isPaid ? "text-green-700" : "text-muted-foreground"}>
+                    <span
+                      className={
+                        isPaid ? "text-green-700" : "text-muted-foreground"
+                      }
+                    >
                       {item.itemName} x{item.quantity}
                     </span>
                     <span
