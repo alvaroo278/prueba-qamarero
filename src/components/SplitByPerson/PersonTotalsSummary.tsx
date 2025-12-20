@@ -1,9 +1,9 @@
-import { Person } from '@/types/order';
+import { Comensal } from '@/types/order';
 import { Users } from 'lucide-react';
 import { formatCurrency } from '@/lib/calculations';
 
 interface PersonTotalsSummaryProps {
-  people: Person[];
+  people: Comensal[];
   currency: string;
   getPersonTotal: (personId: string) => number;
 }

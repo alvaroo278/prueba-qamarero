@@ -11,20 +11,20 @@ const PAYMENT_METHODS = [
   {
     method: 'individual' as PaymentMethod,
     icon: UserCircle,
-    title: 'Cada persona paga lo suyo',
-    description: 'Asigna los ítems a cada persona y calcula el total individual',
+    title: 'Cada comensal paga lo suyo',
+    description: 'Asigna los ítems a cada comensal y calcula el total individual',
   },
   {
     method: 'equal' as PaymentMethod,
     icon: Users,
     title: 'Dividir todo por igual',
-    description: 'Divide el total de la cuenta entre todas las personas',
+    description: 'Divide el total de la cuenta entre todos los comensales',
   },
   {
     method: 'single' as PaymentMethod,
     icon: CreditCard,
-    title: 'Una persona paga todo',
-    description: 'Una sola persona se hace cargo de toda la cuenta',
+    title: 'Un comensal paga todo',
+    description: 'Un solo comensal se hace cargo de toda la cuenta',
   },
 ];
 

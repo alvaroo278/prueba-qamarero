@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { PaymentMethod, Person, ItemAssignment } from '@/types/order';
+import { PaymentMethod, Comensal, ItemAssignment } from '@/types/order';
 import { useLocalStorage } from './useLocalStorage';
 
 type Screen =
@@ -12,7 +12,7 @@ type Screen =
 
 interface AppState {
   selectedMethod: PaymentMethod | null;
-  people: Person[];
+  people: Comensal[];
   assignments: ItemAssignment[];
   numberOfPeople: number;
 }
@@ -84,7 +84,7 @@ export function useAppNavigation() {
   );
 
   const handleSplitByPersonComplete = useCallback(
-    (people: Person[], assignments: ItemAssignment[]) => {
+    (people: Comensal[], assignments: ItemAssignment[]) => {
       updateAppState((prev) => ({ ...prev, people, assignments }));
       updateCurrentScreen('summary');
     },
@@ -126,7 +126,7 @@ export function useAppNavigation() {
 
   // Funciones para actualizar estado parcial en tiempo real
   const updatePeople = useCallback(
-    (people: Person[]) => {
+    (people: Comensal[]) => {
       updateAppState((prev) => ({ ...prev, people }));
     },
     [updateAppState]
@@ -140,7 +140,7 @@ export function useAppNavigation() {
   );
 
   const updatePeopleAndAssignments = useCallback(
-    (people: Person[], assignments: ItemAssignment[]) => {
+    (people: Comensal[], assignments: ItemAssignment[]) => {
       updateAppState((prev) => ({ ...prev, people, assignments }));
     },
     [updateAppState]

@@ -26,12 +26,12 @@ export function EqualSummary({ order, numberOfPeople }: EqualSummaryProps) {
       <Card className="p-4 sm:p-6">
         <div className="text-center">
           <div className="mb-2 text-xs text-muted-foreground sm:text-sm">
-            Total dividido entre {numberOfPeople} personas
+            Total dividido entre {numberOfPeople} comensales
           </div>
           <div className="mb-3 text-2xl font-bold text-primary sm:mb-4 sm:text-3xl">
             {formatCurrency(perPerson, order.currency)}
           </div>
-          <div className="text-xs text-muted-foreground sm:text-sm">por persona</div>
+          <div className="text-xs text-muted-foreground sm:text-sm">por comensal</div>
         </div>
 
         <Separator className="my-4 sm:my-6" />
@@ -71,7 +71,7 @@ export function EqualSummary({ order, numberOfPeople }: EqualSummaryProps) {
                       isPaid ? "text-green-700 font-medium" : "text-foreground"
                     )}
                   >
-                    Persona {i + 1}
+                    Comensal {i + 1}
                     {isPaid && (
                       <span className="ml-2 text-xs text-green-600">✓ Pagado</span>
                     )}

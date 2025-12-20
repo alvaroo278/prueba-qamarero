@@ -148,7 +148,7 @@ export function useItemAssignments(
       }
 
       setAssignments((prev) => {
-        // Crear nuevas asignaciones para las personas seleccionadas
+        // Crear nuevas asignaciones para los comensales seleccionados
         const newAssignments = personIds.map((personId) => ({
           itemId,
           personId,

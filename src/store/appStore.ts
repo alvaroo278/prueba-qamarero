@@ -1,21 +1,21 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { PaymentMethod, Person, ItemAssignment } from "@/types/order";
+import { PaymentMethod, Comensal, ItemAssignment } from "@/types/order";
 
 interface AppState {
   // Estado de la aplicación
   selectedMethod: PaymentMethod | null;
-  people: Person[];
+  people: Comensal[];
   assignments: ItemAssignment[];
   numberOfPeople: number;
   paidStatus: Record<string, boolean>; // Track payment status by person ID or index
 
   // Acciones
   setSelectedMethod: (method: PaymentMethod) => void;
-  setPeople: (people: Person[]) => void;
+  setPeople: (people: Comensal[]) => void;
   setAssignments: (assignments: ItemAssignment[]) => void;
   setPeopleAndAssignments: (
-    people: Person[],
+    people: Comensal[],
     assignments: ItemAssignment[]
   ) => void;
   setNumberOfPeople: (numberOfPeople: number) => void;

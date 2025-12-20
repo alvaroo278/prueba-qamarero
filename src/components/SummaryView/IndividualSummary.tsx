@@ -1,4 +1,4 @@
-import { Order, Person, ItemAssignment } from "@/types/order";
+import { Order, Comensal, ItemAssignment } from "@/types/order";
 import { Card } from "@/components/ui/card";
 import { CheckCircle, Circle } from "lucide-react";
 import { calculatePersonTotals, formatCurrency } from "@/lib/calculations";
@@ -13,7 +13,7 @@ import {
 
 interface IndividualSummaryProps {
   order: Order;
-  people: Person[];
+  people: Comensal[];
   assignments: ItemAssignment[];
 }
 
@@ -22,23 +22,23 @@ export function IndividualSummary({
   people,
   assignments,
 }: IndividualSummaryProps) {
-  const personTotals = calculatePersonTotals(order, people, assignments);
+  const comensalTotals = calculatePersonTotals(order, people, assignments);
   const { paidStatus, togglePaidStatus } = useAppStore();
 
   return (
     <TooltipProvider>
       <div className="space-y-3 sm:space-y-4">
-        {personTotals.map((personTotal) => {
-          const isPaid = paidStatus[personTotal.personId] || false;
+        {comensalTotals.map((comensalTotal) => {
+          const isPaid = paidStatus[comensalTotal.comensalId] || false;
 
           return (
             <Card
-              key={personTotal.personId}
+              key={comensalTotal.comensalId}
               className={cn(
                 "p-3 sm:p-4 md:p-6 transition-all cursor-pointer hover:shadow-md",
                 isPaid && "bg-green-50 border-green-300"
               )}
-              onClick={() => togglePaidStatus(personTotal.personId)}
+              onClick={() => togglePaidStatus(comensalTotal.comensalId)}
             >
               <div className="mb-3 flex items-center justify-between sm:mb-4">
                 <div className="flex items-center gap-1.5 sm:gap-2">
@@ -67,7 +67,7 @@ export function IndividualSummary({
                         isPaid ? "text-green-700" : "text-foreground"
                       )}
                     >
-                      {personTotal.personName}
+                      {comensalTotal.comensalName}
                     </h3>
                     {isPaid && (
                       <span className="text-xs text-green-600 font-medium">
@@ -82,14 +82,14 @@ export function IndividualSummary({
                     isPaid ? "text-green-700" : "text-primary"
                   )}
                 >
-                  {formatCurrency(personTotal.total, order.currency)}
+                  {formatCurrency(comensalTotal.total, order.currency)}
                 </span>
               </div>
 
               <div className="space-y-1.5 sm:space-y-2">
-                {personTotal.items.map((item) => (
+                {comensalTotal.items.map((item) => (
                   <div
-                    key={`${personTotal.personId}-${item.itemId}`}
+                    key={`${comensalTotal.comensalId}-${item.itemId}`}
                     className="flex justify-between text-xs sm:text-sm"
                   >
                     <span

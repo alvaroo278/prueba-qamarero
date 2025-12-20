@@ -1,4 +1,4 @@
-import { Order, ItemAssignment, PersonTotal, Person } from "@/types/order";
+import { Order, ItemAssignment, ComensalTotal, Comensal } from "@/types/order";
 import Decimal from "decimal.js";
 
 export function calculateOrderTotal(order: Order): number {
@@ -19,15 +19,15 @@ export function calculateSplitEqually(
 
 export function calculatePersonTotals(
   order: Order,
-  people: Person[],
+  people: Comensal[],
   assignments: ItemAssignment[]
-): PersonTotal[] {
-  return people.map((person) => {
-    const personAssignments = assignments.filter(
-      (a) => a.personId === person.id
+): ComensalTotal[] {
+  return people.map((comensal) => {
+    const comensalAssignments = assignments.filter(
+      (a) => a.personId === comensal.id
     );
 
-    const items = personAssignments
+    const items = comensalAssignments
       .map((assignment) => {
         const item = order.items.find((i) => i.id === assignment.itemId);
         if (!item) {
@@ -55,8 +55,8 @@ export function calculatePersonTotals(
       .toNumber();
 
     return {
-      personId: person.id,
-      personName: person.name,
+      comensalId: comensal.id,
+      comensalName: comensal.name,
       items,
       total,
     };
@@ -97,17 +97,17 @@ export function formatCurrency(amount: number, currency: string): string {
 
 /**
  * Valida si se puede cerrar la mesa verificando que todos los items estén asignados
- * y que la suma de los totales de cada persona coincida con el total de la cuenta.
+ * y que la suma de los totales de cada comensal coincida con el total de la cuenta.
  *
  * @param order - La orden completa
- * @param assignments - Las asignaciones de items a personas
- * @param people - Lista de personas
+ * @param assignments - Las asignaciones de items a comensales
+ * @param people - Lista de comensales
  * @returns Objeto con isValid (boolean) y un mensaje de error si no es válido
  */
 export function canCloseTable(
   order: Order,
   assignments: ItemAssignment[],
-  people: Person[]
+  people: Comensal[]
 ): { isValid: boolean; errorMessage?: string } {
   // Verificar que todo esté asignado (validación principal)
   const unassignedItems = getUnassignedItems(order, assignments);
@@ -120,20 +120,20 @@ export function canCloseTable(
   }
 
   // Validación secundaria: verificar que la suma coincida
-  const personTotals = calculatePersonTotals(order, people, assignments);
-  const sumOfPersonTotals = personTotals.reduce(
-    (sum, person) => sum.plus(person.total),
+  const comensalTotals = calculatePersonTotals(order, people, assignments);
+  const sumOfComensalTotals = comensalTotals.reduce(
+    (sum, comensal) => sum.plus(comensal.total),
     new Decimal(0)
   );
   const orderTotal = new Decimal(calculateOrderTotal(order));
 
   // Con Decimal.js, podemos hacer comparación directa sin tolerancia
   // ya que maneja la precisión correctamente
-  if (!sumOfPersonTotals.equals(orderTotal)) {
+  if (!sumOfComensalTotals.equals(orderTotal)) {
     return {
       isValid: false,
       errorMessage: `La suma de los totales (${formatCurrency(
-        sumOfPersonTotals.toNumber(),
+        sumOfComensalTotals.toNumber(),
         order.currency
       )}) no coincide con el total de la cuenta (${formatCurrency(
         orderTotal.toNumber(),

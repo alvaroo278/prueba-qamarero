@@ -59,7 +59,7 @@ export function SingleSummary({ order }: SingleSummaryProps) {
             </div>
           </div>
           <div className="text-xs text-muted-foreground sm:text-sm">
-            Una persona paga toda la cuenta
+            Un comensal paga toda la cuenta
           </div>
           {isPaid && (
             <div className="mt-3 text-sm font-medium text-green-600">

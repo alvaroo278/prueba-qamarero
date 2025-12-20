@@ -1,4 +1,4 @@
-import { Order, Person, ItemAssignment, PaymentMethod } from "@/types/order";
+import { Order, Comensal, ItemAssignment, PaymentMethod } from "@/types/order";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -24,7 +24,7 @@ import { useAppStore } from "@/store/appStore";
 interface SummaryViewProps {
   order: Order;
   method: PaymentMethod;
-  people?: Person[];
+  people?: Comensal[];
   assignments?: ItemAssignment[];
   numberOfPeople?: number;
   onBack: () => void;
@@ -81,7 +81,7 @@ export function SummaryView({
       return {
         isValid: false,
         errorMessage: `Falta marcar como pagado ${remaining} ${
-          remaining === 1 ? "persona" : "personas"
+          remaining === 1 ? "comensal" : "comensales"
         }. Marca todos los pagos antes de cerrar la mesa.`,
       };
     }

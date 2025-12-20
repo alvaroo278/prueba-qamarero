@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { SplitByPerson } from '@/components/SplitByPerson';
 import { useAppStore } from '@/store/appStore';
 import { mockOrder } from '@/data/mockOrder';
-import { Person, ItemAssignment } from '@/types/order';
+import { Comensal, ItemAssignment } from '@/types/order';
 
 export function SplitIndividualPage() {
   const navigate = useNavigate();
@@ -13,7 +13,7 @@ export function SplitIndividualPage() {
     setPeopleAndAssignments 
   } = useAppStore();
 
-  const handleContinue = (people: Person[], assignments: ItemAssignment[]) => {
+  const handleContinue = (people: Comensal[], assignments: ItemAssignment[]) => {
     setPeopleAndAssignments(people, assignments);
     navigate('/summary');
   };
