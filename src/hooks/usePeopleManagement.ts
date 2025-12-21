@@ -1,13 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { Comensal } from "@/types/order";
 
-export function usePeopleManagement(initialPeople: Comensal[] = []) {
-  // Asegurar que siempre haya al menos 2 comensales
-  const defaultPeople: Comensal[] = [
-    { id: "1", name: "Comensal 1" },
-    { id: "2", name: "Comensal 2" },
-  ];
+// Comensales por defecto - definidos fuera del hook para evitar recreación
+const defaultPeople: Comensal[] = [
+  { id: "1", name: "Comensal 1" },
+  { id: "2", name: "Comensal 2" },
+];
 
+export function usePeopleManagement(initialPeople: Comensal[] = []) {
   const peopleToUse = initialPeople.length >= 2 ? initialPeople : defaultPeople;
 
   // Calcular el ID máximo existente para inicializar el contador
@@ -46,7 +46,7 @@ export function usePeopleManagement(initialPeople: Comensal[] = []) {
         setSelectedPersonId(peopleToUse[0]?.id || "1");
       }
     }
-  }, [initialPeople, selectedPersonId, defaultPeople]);
+  }, [initialPeople, selectedPersonId]);
 
   const addPerson = () => {
     // Usar el contador incremental que nunca retrocede

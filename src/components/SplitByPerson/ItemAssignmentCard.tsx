@@ -3,7 +3,7 @@ import { OrderItem, ItemAssignment, Comensal } from "@/types/order";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Minus, CheckCircle2, RotateCcw, X, Users } from "lucide-react";
+import { Plus, Minus, RotateCcw, X, Users } from "lucide-react";
 import { formatCurrency } from "@/lib/calculations";
 import { ShareItemDialog } from "./ShareItemDialog";
 
