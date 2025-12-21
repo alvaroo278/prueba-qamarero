@@ -9,6 +9,20 @@
   [![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue.svg)](https://www.typescriptlang.org/)
   [![Vite](https://img.shields.io/badge/Vite-7.3-purple.svg)](https://vitejs.dev/)
   [![Tests](https://img.shields.io/badge/Tests-Playwright%20%2B%20Vitest-green.svg)](https://playwright.dev/)
+  
+  ---
+  
+  ### 🚀 [**Demo en Vivo**](https://prueba-qamarero.vercel.app/)
+  
+  **Pruébala ahora:** [https://prueba-qamarero.vercel.app/](https://prueba-qamarero.vercel.app/)
+  
+  **Desarrollo Local:**
+  
+  ```bash
+  npm install
+  npm run dev
+  # Abre http://localhost:5173
+  ```
 </div>
 
 ---
@@ -34,6 +48,132 @@ Desde el lado del servicio, este caos se multiplica por cada mesa. Los camareros
 - Perder tiempo valioso que podrían usar atendiendo otras mesas
 
 **Qamarero** nace para eliminar este problema de raíz.
+
+---
+
+## 🔮 Próximos Pasos
+
+Qamarero está diseñado para escalar. Estas son las próximas iteraciones:
+
+### **🎯 Fase 1: Adopción (MVP Actual)**
+
+✅ División de cuentas básica
+✅ 3 métodos de pago
+✅ Interfaz móvil-first
+
+### **🎯 Fase 2: Empoderamiento del Comensal (Q1 2025)**
+
+#### **Feature: Código QR por Mesa**
+
+**El Problema**: Actualmente el camarero controla todo. Pero, ¿y si los comensales pudieran autogestionar?
+
+**La Solución**:
+
+```typescript
+// Backend añade QR generation
+interface Table {
+  id: string;
+  name: string;
+  sessionId: string; // ← UUID único por sesión
+  qrCode: string; // ← Data URL del QR
+  expiresAt: Date; // ← Expira al cerrar la mesa
+}
+```
+
+**Flujo propuesto**:
+
+1. **Camarero inicia la sesión**
+
+   - Crea la orden en el sistema
+   - Se genera un QR único con el `sessionId`
+   - QR se muestra en pantalla o se imprime
+
+2. **Comensales escanean el QR**
+
+   - Cada comensal escanea con su móvil
+   - Acceden a una vista personalizada:
+     ```
+     https://qamarero.app/table/abc-123-xyz?guest=1
+     ```
+   - Se les asigna un número de comensal automáticamente
+
+3. **Asignación colaborativa**
+
+   - Cada comensal ve la lista de productos
+   - Puede marcarse items individuales: _"Yo pedí la pizza"_
+   - Puede participar en productos compartidos: _"Compartí el vino con Ana y Carlos"_
+
+4. **Vista en tiempo real para el camarero**
+
+   - Dashboard con estado de asignaciones
+   - Alerta cuando todos finalizaron
+   - Puede corregir si alguien se equivocó
+
+5. **Pago individual**
+   - Cada comensal ve solo su total
+   - Puede pagar con su método preferido:
+     - Tarjeta (integración Stripe/PayPal)
+     - Bizum (España)
+     - Efectivo (marca para que el camarero lo registre)
+
+**Arquitectura técnica**:
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│                    QAMARERO CLOUD                            │
+├──────────────────────────────────────────────────────────────┤
+│                                                              │
+│  Frontend (Actual)          ←──┐                            │
+│    • React SPA                  │                            │
+│    • Vista Camarero             │  WebSocket                 │
+│                                 │  (Sincronización           │
+│  Frontend (Nuevo)           ←──┤   en tiempo real)          │
+│    • Vista Comensal             │                            │
+│    • PWA installable            │                            │
+│                                 │                            │
+│  Backend (Nuevo)            ←──┘                            │
+│    • Node.js + Express / Hono                                │
+│    • PostgreSQL (persistencia de sesiones)                   │
+│    • Redis (cache de sesiones activas)                       │
+│    • Socket.io (sincronización real-time)                    │
+│                                                              │
+│  Payment Gateway                                             │
+│    • Stripe Connect                                          │
+│    • Bizum API                                               │
+│                                                              │
+└──────────────────────────────────────────────────────────────┘
+```
+
+**Beneficios**:
+
+- ⚡ **Velocidad**: No más esperar al camarero para dividir
+- 🎯 **Precisión**: Cada quien marca lo que consumió
+- 💳 **Pago directo**: No más "¿alguien tiene cambio?"
+- 📊 **Analytics**: Restaurante ve qué productos se comparten más
+
+**Desafíos técnicos**:
+
+1. **Sincronización**: Múltiples usuarios editando simultáneamente
+   - Solución: Optimistic UI + conflict resolution
+2. **Seguridad**: Evitar que alguien modifique la cuenta de otra mesa
+   - Solución: Tokens JWT con scope limitado
+3. **Offline-first**: ¿Qué pasa si alguien pierde conexión?
+   - Solución: Service Workers + sync cuando reconecta
+
+### **🎯 Fase 3: Mejora de Testing**
+
+- **Aumentar cobertura de tests unitarios**
+  - Objetivo: >90% coverage en lógica de negocio
+  - Tests de componentes con Testing Library
+  - Tests de hooks personalizados
+- **Ampliar tests E2E**
+  - Tests de regresión visual con Playwright
+  - Tests de performance y carga
+  - Tests cross-browser (Chrome, Firefox, Safari)
+- **Integración continua**
+  - CI/CD con GitHub Actions
+  - Tests automáticos en cada PR
+  - Deploy automático a staging
 
 ---
 
@@ -541,172 +681,6 @@ new Decimal(0.1).plus(0.2).equals(0.3); // true
 - **Playwright**: E2E tests confiables, cross-browser
 - **Vitest**: Rápido, compatible con Vite, sintaxis Jest
 - **Separación**: Unit tests para lógica, E2E para flujos críticos
-
----
-
-## 🔮 Próximos Pasos
-
-### Visión de Producto
-
-Qamarero está diseñado para escalar. Estas son las próximas iteraciones:
-
-### **🎯 Fase 1: Adopción (MVP Actual)**
-
-✅ División de cuentas básica
-✅ 3 métodos de pago
-✅ Interfaz móvil-first
-
-### **🎯 Fase 2: Empoderamiento del Comensal (Q1 2025)**
-
-#### **Feature: Código QR por Mesa**
-
-**El Problema**: Actualmente el camarero controla todo. Pero, ¿y si los comensales pudieran autogestionar?
-
-**La Solución**:
-
-```typescript
-// Backend añade QR generation
-interface Table {
-  id: string;
-  name: string;
-  sessionId: string; // ← UUID único por sesión
-  qrCode: string; // ← Data URL del QR
-  expiresAt: Date; // ← Expira al cerrar la mesa
-}
-```
-
-**Flujo propuesto**:
-
-1. **Camarero inicia la sesión**
-
-   - Crea la orden en el sistema
-   - Se genera un QR único con el `sessionId`
-   - QR se muestra en pantalla o se imprime
-
-2. **Comensales escanean el QR**
-
-   - Cada comensal escanea con su móvil
-   - Acceden a una vista personalizada:
-     ```
-     https://qamarero.app/table/abc-123-xyz?guest=1
-     ```
-   - Se les asigna un número de comensal automáticamente
-
-3. **Asignación colaborativa**
-
-   - Cada comensal ve la lista de productos
-   - Puede marcarse items individuales: _"Yo pedí la pizza"_
-   - Puede participar en productos compartidos: _"Compartí el vino con Ana y Carlos"_
-
-4. **Vista en tiempo real para el camarero**
-
-   - Dashboard con estado de asignaciones
-   - Alerta cuando todos finalizaron
-   - Puede corregir si alguien se equivocó
-
-5. **Pago individual**
-   - Cada comensal ve solo su total
-   - Puede pagar con su método preferido:
-     - Tarjeta (integración Stripe/PayPal)
-     - Bizum (España)
-     - Efectivo (marca para que el camarero lo registre)
-
-**Arquitectura técnica**:
-
-```
-┌──────────────────────────────────────────────────────────────┐
-│                    QAMARERO CLOUD                            │
-├──────────────────────────────────────────────────────────────┤
-│                                                              │
-│  Frontend (Actual)          ←──┐                            │
-│    • React SPA                  │                            │
-│    • Vista Camarero             │  WebSocket                 │
-│                                 │  (Sincronización           │
-│  Frontend (Nuevo)           ←──┤   en tiempo real)          │
-│    • Vista Comensal             │                            │
-│    • PWA installable            │                            │
-│                                 │                            │
-│  Backend (Nuevo)            ←──┘                            │
-│    • Node.js + Express / Hono                                │
-│    • PostgreSQL (persistencia de sesiones)                   │
-│    • Redis (cache de sesiones activas)                       │
-│    • Socket.io (sincronización real-time)                    │
-│                                                              │
-│  Payment Gateway                                             │
-│    • Stripe Connect                                          │
-│    • Bizum API                                               │
-│                                                              │
-└──────────────────────────────────────────────────────────────┘
-```
-
-**Beneficios**:
-
-- ⚡ **Velocidad**: No más esperar al camarero para dividir
-- 🎯 **Precisión**: Cada quien marca lo que consumió
-- 💳 **Pago directo**: No más "¿alguien tiene cambio?"
-- 📊 **Analytics**: Restaurante ve qué productos se comparten más
-
-**Desafíos técnicos**:
-
-1. **Sincronización**: Múltiples usuarios editando simultáneamente
-   - Solución: Optimistic UI + conflict resolution
-2. **Seguridad**: Evitar que alguien modifique la cuenta de otra mesa
-   - Solución: Tokens JWT con scope limitado
-3. **Offline-first**: ¿Qué pasa si alguien pierde conexión?
-   - Solución: Service Workers + sync cuando reconecta
-
-### **🎯 Fase 3: Integración con POS (Q2 2025)**
-
-- API para conectar con sistemas punto de venta
-- Importación automática de órdenes
-- Exportación de splits para cierre de caja
-
-```typescript
-// API Proposal
-interface POSIntegration {
-  // Webhook que recibe órdenes del POS
-  POST /api/orders/webhook
-
-  // Notifica al POS cuando la mesa está cerrada
-  POST /api/orders/:orderId/close
-
-  // Exporta splits para conciliación contable
-  GET /api/orders/:orderId/splits
-}
-```
-
-### **🎯 Fase 4: Features Avanzadas (Q3-Q4 2025)**
-
-#### **1. Divisiones híbridas**
-
-- "Ana y yo compartimos todo, pero Luis paga lo suyo"
-- Grupos dentro de la mesa
-
-#### **2. Tips inteligentes**
-
-- Calculadora de propina por persona
-- Pre-configuración de % típicos (10%, 15%, 20%)
-
-#### **3. Historial y Analytics**
-
-- "¿Cuánto gasto en promedio cuando salgo con este grupo?"
-- Estadísticas para el restaurante: tiempo promedio de cierre de mesa
-
-#### **4. Multi-idioma**
-
-- i18n con react-i18next
-- Inglés, francés, portugués
-
-#### **5. Accesibilidad (a11y)**
-
-- Screen reader support
-- Contraste alto
-- Navegación por teclado
-
-#### **6. White-label**
-
-- Restaurantes pueden personalizar la app con su branding
-- Subdominio propio: `turestaurante.qamarero.app`
 
 ---
 
