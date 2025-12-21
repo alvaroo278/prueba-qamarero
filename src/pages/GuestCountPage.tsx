@@ -43,7 +43,7 @@ export function GuestCountPage() {
     <PageContainer>
       <PageHeader
         title="División individual"
-        subtitle="¿Cuántos comensales son?"
+        description="¿Cuántos comensales son?"
         onBack={() => navigate('/method-selector')}
       />
 
