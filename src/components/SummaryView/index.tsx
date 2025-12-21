@@ -9,7 +9,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { ArrowLeft, CheckCircle, AlertCircle, Wallet } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle,
+  AlertCircle,
+  Wallet,
+  CheckCheck,
+  X,
+} from "lucide-react";
 import {
   calculateOrderTotal,
   formatCurrency,
@@ -42,7 +49,8 @@ export function SummaryView({
 }: SummaryViewProps) {
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const orderTotal = calculateOrderTotal(order);
-  const { paidStatus, clearPaidStatus } = useAppStore();
+  const { paidStatus, clearPaidStatus, markAllAsPaid, unmarkAllAsPaid } =
+    useAppStore();
 
   // Calculate payment progress
   const paymentProgress = useMemo(() => {
@@ -75,7 +83,12 @@ export function SummaryView({
       }
     }
 
-    // Validar que todos hayan pagado
+    // Para método single, no requerir marcar como pagado
+    if (method === "single") {
+      return { isValid: true };
+    }
+
+    // Validar que todos hayan pagado (solo para equal e individual)
     if (paymentProgress.paid < paymentProgress.total) {
       const remaining = paymentProgress.total - paymentProgress.paid;
       return {
@@ -104,6 +117,27 @@ export function SummaryView({
   const handleBack = () => {
     clearPaidStatus();
     onBack();
+  };
+
+  const handleToggleAllPaid = () => {
+    const personIds: string[] = [];
+
+    if (method === "individual" && people) {
+      personIds.push(...people.map((p) => p.id));
+    } else if (method === "equal" && numberOfPeople) {
+      for (let i = 0; i < numberOfPeople; i++) {
+        personIds.push(`equal-person-${i}`);
+      }
+    } else if (method === "single") {
+      personIds.push("single-payer");
+    }
+
+    // Si todos están pagados, desmarcar todos; si no, marcar todos
+    if (paymentProgress.paid === paymentProgress.total) {
+      unmarkAllAsPaid(personIds);
+    } else {
+      markAllAsPaid(personIds);
+    }
   };
 
   const renderSummaryContent = () => {
@@ -156,18 +190,40 @@ export function SummaryView({
               {formatCurrency(orderTotal, order.currency)}
             </span>
           </div>
-          <div className="flex items-center gap-2 pt-2 border-t">
-            <Wallet className="h-4 w-4 text-muted-foreground" />
-            <span className="text-xs sm:text-sm text-muted-foreground">
-              Estado de pagos:
-            </span>
-            <span className="text-xs sm:text-sm font-semibold text-foreground">
-              {paymentProgress.paid} de {paymentProgress.total}{" "}
-              {paymentProgress.paid === paymentProgress.total && (
-                <span className="text-green-600">✓</span>
-              )}
-            </span>
-          </div>
+          {method !== "single" && (
+            <div className="flex flex-nowrap items-center justify-between gap-1.5 sm:gap-2 pt-2 border-t">
+              <div className="flex flex-nowrap items-center gap-1 sm:gap-2 min-w-0">
+                <Wallet className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-muted-foreground flex-shrink-0" />
+                <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">
+                  Pagos:
+                </span>
+                <span className="text-xs sm:text-sm font-semibold text-foreground whitespace-nowrap">
+                  {paymentProgress.paid}/{paymentProgress.total}
+                  {paymentProgress.paid === paymentProgress.total && (
+                    <span className="text-green-600 ml-1">✓</span>
+                  )}
+                </span>
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleToggleAllPaid}
+                className="h-7 px-2 text-xs sm:h-8 sm:px-3 sm:text-sm flex-shrink-0"
+              >
+                {paymentProgress.paid === paymentProgress.total ? (
+                  <>
+                    <X className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                    Desmarcar todos
+                  </>
+                ) : (
+                  <>
+                    <CheckCheck className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+                    Marcar todos
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
         </Card>
 
         {renderSummaryContent()}

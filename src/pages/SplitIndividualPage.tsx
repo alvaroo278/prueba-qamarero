@@ -21,7 +21,7 @@ export function SplitIndividualPage() {
   return (
     <SplitByPerson
       order={mockOrder}
-      onBack={() => navigate('/method-selector')}
+      onBack={() => navigate('/guest-count')}
       onContinue={handleContinue}
       initialPeople={selectedMethod === 'individual' ? people : undefined}
       initialAssignments={selectedMethod === 'individual' ? assignments : undefined}

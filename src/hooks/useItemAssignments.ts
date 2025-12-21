@@ -53,6 +53,9 @@ export function useItemAssignments(
       const available = getAvailableQuantity(itemId);
       if (available <= 0) return;
 
+      // Si hay menos de 1 disponible, sumar solo lo disponible, sino sumar 1
+      const quantityToAdd = Math.min(1, available);
+
       setAssignments((prev) => {
         const existingAssignment = prev.find(
           (a) => a.itemId === itemId && a.personId === personId
@@ -61,12 +64,12 @@ export function useItemAssignments(
         if (existingAssignment) {
           return prev.map((a) =>
             a.itemId === itemId && a.personId === personId
-              ? { ...a, quantity: a.quantity + 1 }
+              ? { ...a, quantity: a.quantity + quantityToAdd }
               : a
           );
         }
 
-        return [...prev, { itemId, personId, quantity: 1 }];
+        return [...prev, { itemId, personId, quantity: quantityToAdd }];
       });
     },
     [getAvailableQuantity]
@@ -81,12 +84,14 @@ export function useItemAssignments(
 
         if (!existingAssignment) return prev;
 
-        if (existingAssignment.quantity === 1) {
+        // Si la cantidad es fraccionaria (compartida) o es 1, eliminar la asignación completa
+        if (existingAssignment.quantity <= 1) {
           return prev.filter(
             (a) => !(a.itemId === itemId && a.personId === personId)
           );
         }
 
+        // Si es mayor a 1, restar 1 unidad
         return prev.map((a) =>
           a.itemId === itemId && a.personId === personId
             ? { ...a, quantity: a.quantity - 1 }

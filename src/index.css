@@ -60,3 +60,40 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* Asegurar que sticky funcione correctamente en todos los navegadores */
+@layer utilities {
+  .sticky-support {
+    position: -webkit-sticky;
+    position: sticky;
+  }
+  
+  /* Ocultar scrollbar en diferentes navegadores */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+  }
+  
+  /* Scroll táctil suave en iOS */
+  .scroll-touch {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}
