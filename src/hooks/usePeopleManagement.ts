@@ -10,11 +10,23 @@ export function usePeopleManagement(initialPeople: Comensal[] = []) {
 
   const peopleToUse = initialPeople.length >= 2 ? initialPeople : defaultPeople;
 
+  // Calcular el ID máximo existente para inicializar el contador
+  const getMaxId = (people: Comensal[]) => {
+    return people.reduce((max, person) => {
+      const numId = parseInt(person.id, 10);
+      return isNaN(numId) ? max : Math.max(max, numId);
+    }, 0);
+  };
+
   const [people, setPeople] = useState<Comensal[]>(peopleToUse);
   const [selectedPersonId, setSelectedPersonId] = useState<string>(
     peopleToUse[0]?.id || "1"
   );
   const prevInitialPeopleRef = useRef<string>(JSON.stringify(peopleToUse));
+
+  // Contador que nunca retrocede para generar IDs únicos
+  // Se inicializa con el ID más alto existente + 1
+  const nextIdRef = useRef<number>(getMaxId(peopleToUse) + 1);
 
   // Restaurar comensales cuando cambien las iniciales
   useEffect(() => {
@@ -24,6 +36,10 @@ export function usePeopleManagement(initialPeople: Comensal[] = []) {
     if (currentInitial !== prevInitialPeopleRef.current) {
       prevInitialPeopleRef.current = currentInitial;
       setPeople(peopleToUse);
+
+      // Recalcular el nextId basándose en los nuevos datos
+      nextIdRef.current = getMaxId(peopleToUse) + 1;
+
       // Asegurar que selectedPersonId sea válido, priorizando el primer comensal
       const isValidId = peopleToUse.some((p) => p.id === selectedPersonId);
       if (!isValidId) {
@@ -33,10 +49,13 @@ export function usePeopleManagement(initialPeople: Comensal[] = []) {
   }, [initialPeople, selectedPersonId, defaultPeople]);
 
   const addPerson = () => {
-    const newId = String(people.length + 1);
+    // Usar el contador incremental que nunca retrocede
+    const newId = String(nextIdRef.current);
+    nextIdRef.current += 1; // Incrementar para el próximo uso
+
     const newPerson: Comensal = {
       id: newId,
-      name: `Comensal ${people.length + 1}`,
+      name: `Comensal ${newId}`,
     };
     setPeople((prev) => [...prev, newPerson]);
   };

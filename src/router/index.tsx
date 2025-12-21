@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 import {
   OverviewPage,
   MethodSelectorPage,
+  GuestCountPage,
   SplitIndividualPage,
   SplitEqualPage,
   SummaryPage,
@@ -16,6 +17,10 @@ export const router = createBrowserRouter([
   {
     path: "/method-selector",
     element: <MethodSelectorPage />,
+  },
+  {
+    path: "/guest-count",
+    element: <GuestCountPage />,
   },
   {
     path: "/split-individual",

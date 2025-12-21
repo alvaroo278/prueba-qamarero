@@ -20,6 +20,8 @@ interface AppState {
   ) => void;
   setNumberOfPeople: (numberOfPeople: number) => void;
   togglePaidStatus: (personId: string) => void;
+  markAllAsPaid: (personIds: string[]) => void;
+  unmarkAllAsPaid: (personIds: string[]) => void;
   clearPaidStatus: () => void;
 
   // Reset
@@ -57,6 +59,24 @@ export const useAppStore = create<AppState>()(
             [personId]: !state.paidStatus[personId],
           },
         })),
+
+      markAllAsPaid: (personIds) =>
+        set((state) => {
+          const newPaidStatus = { ...state.paidStatus };
+          personIds.forEach((id) => {
+            newPaidStatus[id] = true;
+          });
+          return { paidStatus: newPaidStatus };
+        }),
+
+      unmarkAllAsPaid: (personIds) =>
+        set((state) => {
+          const newPaidStatus = { ...state.paidStatus };
+          personIds.forEach((id) => {
+            newPaidStatus[id] = false;
+          });
+          return { paidStatus: newPaidStatus };
+        }),
 
       clearPaidStatus: () => set({ paidStatus: {} }),
 

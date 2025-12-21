@@ -12,7 +12,7 @@ export function MethodSelectorPage() {
 
     switch (method) {
       case 'individual':
-        navigate('/split-individual');
+        navigate('/guest-count');
         break;
       case 'equal':
         navigate('/split-equal');
