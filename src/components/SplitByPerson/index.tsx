@@ -2,13 +2,11 @@ import { useEffect, useRef } from "react";
 import { Order, Comensal, ItemAssignment } from "@/types/order";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, RotateCcw } from "lucide-react";
-import { getUnassignedItems } from "@/lib/calculations";
 import { usePeopleManagement } from "@/hooks/usePeopleManagement";
 import { useItemAssignments } from "@/hooks/useItemAssignments";
 import { useFooterHeight } from "@/hooks/useFooterHeight";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { PersonSelector } from "./PersonSelector";
-import { UnassignedItemsAlert } from "./UnassignedItemsAlert";
 import { ItemAssignmentCard } from "./ItemAssignmentCard";
 
 interface SplitByPersonProps {
@@ -64,8 +62,6 @@ export function SplitByPerson({
   } = useItemAssignments(order, initialAssignments);
 
   const [footerRef, footerHeight] = useFooterHeight();
-
-  const unassignedItems = getUnassignedItems(order, assignments);
 
   // Guardar cambios en tiempo real en localStorage
   const prevStateRef = useRef<string>("");
@@ -148,8 +144,6 @@ export function SplitByPerson({
               className="max-w-4xl mx-auto px-6 py-8"
               style={{ paddingBottom: `${footerHeight + 16}px` }}
             >
-              <UnassignedItemsAlert count={unassignedItems.length} />
-
               <div className="space-y-3">
                 {order.items.map((item) => {
                   const assignedQty = getAssignedQuantity(item.id, selectedPersonId);
@@ -254,8 +248,6 @@ export function SplitByPerson({
         />
 
         <div className="px-4 sm:px-5 pt-4">
-          <UnassignedItemsAlert count={unassignedItems.length} />
-
           <div className="space-y-2 sm:space-y-3 pb-4">
             {order.items.map((item) => {
               const assignedQty = getAssignedQuantity(item.id, selectedPersonId);
