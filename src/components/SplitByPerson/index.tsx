@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Order, Comensal, ItemAssignment } from "@/types/order";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, RotateCcw } from "lucide-react";
@@ -6,6 +6,7 @@ import { getUnassignedItems } from "@/lib/calculations";
 import { usePeopleManagement } from "@/hooks/usePeopleManagement";
 import { useItemAssignments } from "@/hooks/useItemAssignments";
 import { useFooterHeight } from "@/hooks/useFooterHeight";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { PersonSelector } from "./PersonSelector";
 import { UnassignedItemsAlert } from "./UnassignedItemsAlert";
 import { ItemAssignmentCard } from "./ItemAssignmentCard";
@@ -27,18 +28,8 @@ export function SplitByPerson({
   initialAssignments,
   onStateChange,
 }: SplitByPersonProps) {
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const checkIsDesktop = () => {
-      setIsDesktop(window.innerWidth >= 1024);
-    };
-
-    checkIsDesktop();
-    window.addEventListener("resize", checkIsDesktop);
-
-    return () => window.removeEventListener("resize", checkIsDesktop);
-  }, []);
+  // Use media query hook for responsive layout
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   const defaultPeople: Comensal[] = [
     { id: "1", name: "Comensal 1" },
@@ -131,11 +122,11 @@ export function SplitByPerson({
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="h-7 text-xs text-primary hover:text-primary hover:bg-orange-50 px-2 rounded-md transition-colors"
+                    className="h-7 text-xs text-muted-foreground hover:text-foreground px-2 rounded-md transition-colors"
                     onClick={resetAllAssignments}
                   >
                     <RotateCcw className="h-3 w-3 mr-1" />
-                    Resetear todo
+                    Resetear
                   </Button>
                 )}
               </div>
@@ -238,12 +229,12 @@ export function SplitByPerson({
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 text-xs text-primary hover:text-primary hover:bg-orange-50 px-2 rounded-md transition-colors flex-shrink-0"
+                className="h-7 text-xs text-muted-foreground hover:text-foreground px-2 rounded-md transition-colors flex-shrink-0"
                 onClick={resetAllAssignments}
               >
                 <RotateCcw className="h-3 w-3 mr-1" />
-                <span className="hidden sm:inline">Resetear todo</span>
-                <span className="sm:hidden">Resetear</span>
+                <span className="hidden sm:inline">Resetear</span>
+                <span className="sm:hidden">Reset</span>
               </Button>
             )}
           </div>

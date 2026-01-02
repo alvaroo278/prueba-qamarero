@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Users, AlertCircle } from 'lucide-react';
+import { Users } from 'lucide-react';
 import { formatCurrency } from '@/lib/calculations';
 
 interface ShareItemDialogProps {
@@ -79,7 +79,7 @@ export function ShareItemDialog({
             Compartir item
           </DialogTitle>
           <DialogDescription>
-            Selecciona los comensales que compartirán <strong>{item.name}</strong>
+            ¿Quién compartió <strong>{item.name}</strong>?
           </DialogDescription>
         </DialogHeader>
 
@@ -142,29 +142,18 @@ export function ShareItemDialog({
 
           {/* Resumen de la división */}
           {canShare && (
-            <div className="bg-secondary rounded-lg p-3 space-y-2">
-              <div className="text-sm font-medium text-foreground">
-                Resumen de división:
-              </div>
+            <div className="bg-secondary rounded-lg p-3 space-y-1.5">
               <div className="text-sm text-foreground">
-                • Cada comensal recibirá: <strong>
+                • Cada uno: <strong>
                   {isExactDivision 
-                    ? `${quantityPerPerson} unidad(es)`
-                    : `${quantityPerPerson.toFixed(2)} unidades (${(quantityPerPerson * 100 / quantityToShare).toFixed(0)}% del total)`
+                    ? `${quantityPerPerson} ${quantityPerPerson === 1 ? 'unidad' : 'unidades'}`
+                    : `${(quantityPerPerson * 100 / quantityToShare).toFixed(0)}% del total`
                   }
                 </strong>
               </div>
               <div className="text-sm text-foreground">
-                • Costo por comensal: <strong>{formatCurrency(item.unitPrice * quantityPerPerson, 'EUR')}</strong>
+                • Precio: <strong>{formatCurrency(item.unitPrice * quantityPerPerson, 'EUR')}</strong> por persona
               </div>
-              {!isExactDivision && (
-                <div className="flex items-start gap-2 text-sm text-white bg-orange-500 p-2 rounded mt-2">
-                  <AlertCircle className="h-4 w-4 flex-shrink-0 mt-0.5" />
-                  <span>
-                    Se dividirá en partes iguales (fracciones) para compartir el costo
-                  </span>
-                </div>
-              )}
             </div>
           )}
 
